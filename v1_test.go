@@ -288,13 +288,13 @@ func TestPasetoV1_Decrypt_Error(t *testing.T) {
 			error:   ErrIncorrectTokenHeader,
 		},
 		"Too many parts": {
-			token:   "v1.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTn.Q3VvbiBBbHBpbnVz",
+			token:   "v1.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTg.Q3VvbiBBbHBpbnVz",
 			payload: baPtr([]byte{}),
 			footer:  baPtr([]byte{}),
 			error:   ErrIncorrectTokenFormat,
 		},
 		"Incorrect nonce size": {
-			token:   "v1.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTn.Q3VvbiBBbHBpbnVz",
+			token:   "v1.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTg.Q3VvbiBBbHBpbnVz",
 			payload: baPtr([]byte{}),
 			footer:  baPtr([]byte{}),
 			error:   ErrIncorrectTokenFormat,
@@ -366,7 +366,7 @@ func TestPasetoV1_Verify_Error(t *testing.T) {
 			error:   ErrDataUnmarshal,
 		},
 		"Incorrect sign size": {
-			token: "v1.public.eyJOYW1lIjoiSm9obiIsIkF",
+			token: "v1.public.eyJOYW1lIjoiSm9obiIsIkE",
 			error: ErrIncorrectTokenFormat,
 		},
 		"Too many token parts": {
