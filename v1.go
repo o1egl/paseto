@@ -23,7 +23,7 @@ const (
 var headerV1 = []byte("v1.local.")
 var headerV1Public = []byte("v1.public.")
 
-var tokenEncoder = base64.RawURLEncoding
+var tokenEncoder = base64.RawURLEncoding.Strict()
 
 // V1 is a v1 implementation of PASETO tokens
 type V1 struct {

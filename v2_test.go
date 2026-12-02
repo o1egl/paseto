@@ -204,7 +204,7 @@ func TestPasetoV2_Verify_Error(t *testing.T) {
 			error:     ErrDataUnmarshal,
 		},
 		"Incorrect token format: invalid sign size": {
-			token:     "v2.public.eyJOYW1lIjoiSm9obiIsIkF",
+			token:     "v2.public.eyJOYW1lIjoiSm9obiIsIkE",
 			publicKey: publicKey,
 			payload:   sPtr(""),
 			footer:    sPtr(""),
@@ -282,7 +282,7 @@ func TestPasetoV2_Decrypt_Error(t *testing.T) {
 			error:   ErrIncorrectTokenFormat,
 		},
 		"Invalid token auth": {
-			token:   "v2.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTn.Q3VvbiBBbHBpbnVz",
+			token:   "v2.local.rElw-WywOuwAqKC9Yao3YokSp7vx0YiUB9hLTg.Q3VvbiBBbHBpbnVz",
 			payload: baPtr([]byte{}),
 			footer:  baPtr([]byte{}),
 			error:   ErrInvalidTokenAuth,
